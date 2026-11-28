@@ -55,6 +55,44 @@
     });
   }
 
+  /* ---------- Scroll reveal ---------- */
+  // Content rises in as it enters the viewport, staggered within a group.
+  // Only armed by JS (html.js-reveal), never for reduced-motion users, and
+  // anything already on screen at load is shown immediately.
+
+  (function reveal() {
+    if (!("IntersectionObserver" in window)) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var SELECTOR = [
+      ".section-head", ".proof-item", ".job-tile", ".featured-grid .card", ".about-media img",
+      ".split > div:not(.about-media)", ".testimonial-feature", ".review", ".score-card",
+      ".step", ".faq", ".faq-ask", ".action-card", ".cta-band", ".family-plain", ".contact-grid > .form-card"
+    ].join(",");
+    var els = Array.prototype.slice.call(document.querySelectorAll(SELECTOR));
+    if (!els.length) return;
+    root.classList.add("js-reveal");
+
+    var vh = window.innerHeight;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add("is-shown");
+        io.unobserve(en.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+
+    els.forEach(function (el) {
+      // stagger siblings of the same kind: 0, 70, 140 … ms (capped)
+      var sibs = el.parentNode ? Array.prototype.filter.call(el.parentNode.children, function (c) {
+        return c.matches && c.matches(SELECTOR);
+      }) : [el];
+      el.style.setProperty("--reveal-delay", Math.min(sibs.indexOf(el), 5) * 70 + "ms");
+      el.classList.add("reveal");
+      if (el.getBoundingClientRect().top < vh) el.classList.add("is-shown");
+      else io.observe(el);
+    });
+  })();
+
   /* ---------- Hero embers ---------- */
   // Sparks drifting up off the emblem, like the grinder's going in the back.
   // Cheap: ~50 particles, paused off-screen / in background tabs, and skipped
