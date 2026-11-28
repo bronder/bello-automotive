@@ -214,6 +214,7 @@
       var when = i === 0 ? "today" : i === 1 ? "tomorrow" : DAYS[d];
       return {
         open: false,
+        next: when + " at " + fmtHour(h[0]),
         text: "Closed now · opens " + when + " at " + fmtHour(h[0]) + " — a quote sent now is waiting when Kris opens up"
       };
     }
@@ -232,6 +233,81 @@
   }
   renderStatus();
   setInterval(renderStatus, 60000);
+
+  /* ---------- "Call me back" micro-form ---------- */
+  // Two fields for the people who won't fill out a quote but will take a call.
+  // Same Web3Forms inbox as the quote form (keep this key in sync with
+  // WEB3FORMS_KEY in js/quote.js — that file runs before this deferred one,
+  // so the two can't share a variable).
+
+  var CALLBACK_KEY = "e8265f14-1781-4140-ac75-4e40b5917b31";
+
+  function callbackPhoneOk(v) {
+    var d = v.replace(/\D/g, "");
+    return (d.length === 10 && d[0] !== "0" && d[0] !== "1") || (d.length === 11 && d[0] === "1");
+  }
+
+  document.querySelectorAll("[data-callback]").forEach(function (cb) {
+    var msg = cb.querySelector(".callback-msg");
+    var btn = cb.querySelector("button[type=submit]");
+    var nameEl = cb.querySelector('[name="name"]');
+    var phoneEl = cb.querySelector('[name="phone"]');
+
+    function say(text, bad) {
+      msg.textContent = text;
+      msg.classList.toggle("is-error", !!bad);
+    }
+
+    cb.addEventListener("input", function (e) {
+      e.target.removeAttribute("aria-invalid");
+      if (msg.classList.contains("is-error")) say("");
+    });
+
+    cb.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = nameEl.value.trim(), phone = phoneEl.value.trim();
+      if (!name) { nameEl.setAttribute("aria-invalid", "true"); nameEl.focus(); say("Add your name so Kris knows who he's calling.", true); return; }
+      if (!callbackPhoneOk(phone)) { phoneEl.setAttribute("aria-invalid", "true"); phoneEl.focus(); say("Include the area code, e.g. (508) 555-0123.", true); return; }
+
+      btn.disabled = true;
+      var label = btn.textContent;
+      btn.textContent = "Sending…";
+      say("");
+
+      fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: CALLBACK_KEY,
+          subject: "Callback request — " + name,
+          from_name: "Bello Automotive website",
+          botcheck: cb.querySelector('[name="botcheck"]').checked,
+          Name: name,
+          Phone: phone,
+          "Request": "Please call me back about a job.",
+          "Sent from page": location.pathname
+        })
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          if (!data.success) throw new Error(data.message || "failed");
+          var s = shopStatus();
+          var when = s && !s.open && s.next ? " when the shop opens " + s.next : " soon";
+          cb.classList.add("is-sent");
+          cb.innerHTML =
+            '<p class="callback-title">Got it, ' + name.split(/\s+/)[0].replace(/[<>&"]/g, "") + '.</p>' +
+            '<p class="callback-sub">Kris will call ' + phone.replace(/[<>&"]/g, "") + when + '. ' +
+            'Want to speed it up? <a href="/quote">Add details and photos</a>.</p>';
+          cb.setAttribute("tabindex", "-1");
+          cb.focus();
+        })
+        .catch(function () {
+          say("Couldn't send that. Call or text (508) 461-6432 instead.", true);
+          btn.disabled = false;
+          btn.textContent = label;
+        });
+    });
+  });
 
   /* ---------- Phone action dock (Call / Text / Quote) ---------- */
   // Most visitors are on a phone, standing next to the problem. Put the three

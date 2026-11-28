@@ -790,6 +790,51 @@ a.card:hover { transform: translateY(-2px); border-color: rgba(255, 185, 46, 0.5
 .cta-band .btn-primary { background: #191008; color: var(--accent-soft); }
 .cta-band .btn-primary:hover { filter: none; background: #000; color: var(--accent-soft); }
 
+/* CTA band with a "call me back" card on the right */
+.cta-band--callback { display: grid; grid-template-columns: 1fr minmax(300px, 420px); align-items: center; gap: 32px; }
+.cta-band--callback .cta-copy p { margin-bottom: 20px; }
+
+.callback {
+  padding: 22px 22px 18px;
+  border-radius: 14px;
+  background: rgba(25, 16, 8, 0.9);
+  color: #f4efe6;
+  box-shadow: 0 14px 30px rgba(60, 20, 0, 0.35);
+}
+.callback-title { margin: 0 0 4px; font-family: var(--font-display); font-size: 1.45rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: #ffd75e; }
+.callback-sub { margin: 0 0 14px; font-size: 0.9rem; color: #cfc5b6; }
+.callback-sub a, .callback-alt a { color: #ffd75e; font-weight: 700; }
+.callback-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.callback-fields input {
+  background: #0f0b08;
+  border-color: #3d3226;
+  color: #f4efe6;
+  padding: 11px 12px;
+}
+.callback-fields .btn { grid-column: span 2; background: var(--fire-hot); color: var(--on-fire); font-weight: 800; }
+.callback-fields .btn:hover { filter: brightness(1.08); background: var(--fire-hot); color: var(--on-fire); }
+.callback-msg { margin: 8px 0 0; font-size: 0.84rem; font-weight: 600; min-height: 0; }
+.callback-msg:empty { display: none; }
+.callback-msg.is-error { color: #ff8f7d; }
+.callback-alt { margin: 10px 0 0; font-size: 0.82rem; color: #a89d8d; }
+.callback.is-sent { border-left: 4px solid var(--green); }
+.callback.is-sent:focus { outline: none; }
+
+/* the band's own CTA paragraph styles shouldn't leak into the card */
+.cta-band .callback p { color: inherit; max-width: none; }
+.cta-band .callback .callback-sub { color: #cfc5b6; }
+.cta-band .callback .callback-alt { color: #a89d8d; }
+
+@media (max-width: 860px) {
+  .cta-band--callback { grid-template-columns: 1fr; }
+}
+@media (max-width: 420px) {
+  .callback-fields { grid-template-columns: 1fr; }
+  .callback-fields .btn { grid-column: auto; }
+}
+
+[data-theme="light"] .callback input { background: #0f0b08; border-color: #3d3226; }
+
 /* ---------- Quote form ---------- */
 
 .form-wrap { max-width: 780px; margin: 0 auto; display: grid; gap: 26px; }
