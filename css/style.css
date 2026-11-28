@@ -1784,6 +1784,58 @@ fieldset.form-step { margin: 0; min-width: 0; }
 .shop-status--inline { display: flex; margin-top: 8px; font-size: 0.85rem; }
 .shop-status--center { display: flex; justify-content: center; text-align: center; margin: -10px auto 22px; max-width: 780px; }
 
+/* ---------- Desktop scan-to-text card ---------- */
+
+.qr-card {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 55;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 360px;
+  padding: 16px 18px 16px 16px;
+  border-radius: 16px;
+  background: rgba(23, 20, 17, 0.97);
+  border: 1px solid rgba(255, 185, 46, 0.45);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5);
+  color: var(--ink);
+  transform: translateY(24px);
+  opacity: 0;
+  transition: transform 0.35s cubic-bezier(.2,.8,.2,1), opacity 0.35s ease;
+}
+.qr-card.is-in { transform: none; opacity: 1; }
+.qr-card img { flex: none; width: 116px; height: 116px; border-radius: 8px; background: #fff; }
+.qr-copy p { margin: 0; font-size: 0.85rem; color: var(--muted); line-height: 1.4; }
+.qr-copy .qr-title {
+  margin-bottom: 4px;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+}
+.qr-copy .qr-num { margin-top: 8px; font-weight: 800; color: var(--accent); letter-spacing: 0.02em; }
+.qr-close {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: none;
+  color: var(--muted);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: 8px;
+}
+.qr-close:hover { color: var(--accent); background: var(--surface-2); }
+body:has(.lightbox.open) .qr-card { display: none; }
+[data-theme="light"] .qr-card { background: rgba(255, 253, 248, 0.98); border-color: rgba(179, 68, 14, 0.4); box-shadow: 0 18px 40px rgba(87, 62, 27, 0.25); }
+
 /* ---------- Phone action dock ---------- */
 /* Call / Text / Quote pinned under the thumb on phones; injected by theme.js */
 

@@ -234,6 +234,51 @@
   renderStatus();
   setInterval(renderStatus, 60000);
 
+  /* ---------- Desktop: scan to text Kris ---------- */
+  // sms: links do nothing on a desktop, but the phone is right there. Halfway
+  // down the page (or after 30s), offer a QR that opens a text to the shop.
+  // Dismissal sticks for two weeks. Not on /quote, which has its own flow.
+
+  (function qrCard() {
+    var KEY = "bello-qr-dismissed";
+    var desktop = window.matchMedia && window.matchMedia("(min-width: 900px) and (pointer: fine)").matches;
+    if (!desktop || /\/quote(\.html)?$/.test(location.pathname)) return;
+    try {
+      if (Date.now() - (+localStorage.getItem(KEY) || 0) < 14 * 864e5) return;
+    } catch (e) { /* storage blocked: still fine to show */ }
+
+    var card = document.createElement("aside");
+    card.className = "qr-card";
+    card.setAttribute("aria-label", "Text the shop from your phone");
+    card.innerHTML =
+      '<button type="button" class="qr-close" aria-label="Dismiss">&times;</button>' +
+      '<img src="images/qr-text-kris.svg" width="116" height="116" alt="QR code that opens a text message to the shop at (508) 461-6432">' +
+      '<div class="qr-copy"><p class="qr-title">Text Kris a photo</p>' +
+      '<p>Point your phone camera here. It opens a text to the shop, ready to go.</p>' +
+      '<p class="qr-num">(508) 461-6432</p></div>';
+
+    var shown = false;
+    function show() {
+      if (shown) return;
+      shown = true;
+      document.body.appendChild(card);
+      requestAnimationFrame(function () { card.classList.add("is-in"); });
+      window.removeEventListener("scroll", onScroll);
+    }
+    function onScroll() {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      if (h > 0 && window.scrollY / h > 0.45) show();
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    setTimeout(show, 30000);
+
+    card.querySelector(".qr-close").addEventListener("click", function () {
+      card.classList.remove("is-in");
+      setTimeout(function () { card.remove(); }, 300);
+      try { localStorage.setItem(KEY, String(Date.now())); } catch (e) { /* ignore */ }
+    });
+  })();
+
   /* ---------- "Call me back" micro-form ---------- */
   // Two fields for the people who won't fill out a quote but will take a call.
   // Same Web3Forms inbox as the quote form (keep this key in sync with
