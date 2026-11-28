@@ -19,8 +19,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="images/bello-logo-full.webp" fetchpriority="high">
-  <link rel="stylesheet" href="css/style.min.css?v=202611281150">
-  <script src="js/theme.min.js?v=202611281150" defer></script>
+  <link rel="stylesheet" href="css/style.min.css?v=202611281151">
+  <script src="js/theme.min.js?v=202611281151" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -122,6 +122,10 @@
           <a class="btn btn-primary" href="/quote">Get a Quote</a>
           <a class="btn btn-outline" href="/gallery">See Our Work</a>
         </div>
+        <a class="hero-rating" href="#reviews">
+          <span class="hr-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <span><strong>5.0 on Google</strong> &middot; 18 reviews, all five stars</span>
+        </a>
         <p class="hero-badges">Family-Run Shop &middot; PPG-Certified &middot; House of Kolor Custom Paint &middot; Lifetime Paint Warranty</p>
       </div>
       <div class="hero-art">
@@ -365,51 +369,52 @@
     </div>
   </section>
 
-  <!-- ================= Testimonials ================= -->
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <h2>What customers say</h2>
-        <p>From the shop's Google listing.
-           <a href="https://www.google.com/maps/place/?q=place_id:ChIJ_6GhBfcf5IkRwy6npAn4iUk" target="_blank" rel="noopener">Read them all on Google &rarr;</a></p>
-      </div>
-      <figure class="testimonial-feature">
-        <blockquote>Came in dragging my exhaust and within half an hour had it welded.</blockquote>
-        <figcaption>Amy Pearson &middot; Google review</figcaption>
-      </figure>
-      <div class="testi-grid">
-        <figure class="card testimonial">
-          <div class="card-body">
+  <!-- ================= Reviews ================= -->
+  <section class="section reviews" id="reviews">
+    <div class="container reviews-layout">
+      <aside class="score-card" aria-label="Google rating">
+        <span class="score-label">Google rating</span>
+        <span class="score-num">5.0</span>
+        <span class="score-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        <p class="score-line"><strong>18 reviews.</strong> Every one of them five stars, from paint jobs to exhaust welds.</p>
+        <ul class="score-bars" aria-label="Rating breakdown">
+          <li><span>5&#9733;</span><span class="bar"><span style="width:100%"></span></span><span>18</span></li>
+          <li><span>4&#9733;</span><span class="bar"><span style="width:0"></span></span><span>0</span></li>
+          <li><span>3&#9733;</span><span class="bar"><span style="width:0"></span></span><span>0</span></li>
+          <li><span>2&#9733;</span><span class="bar"><span style="width:0"></span></span><span>0</span></li>
+          <li><span>1&#9733;</span><span class="bar"><span style="width:0"></span></span><span>0</span></li>
+        </ul>
+        <a class="btn btn-outline btn-sm" href="https://www.google.com/maps/place/?q=place_id:ChIJ_6GhBfcf5IkRwy6npAn4iUk" target="_blank" rel="noopener">Read them on Google <span aria-hidden="true">&rarr;</span></a>
+      </aside>
+
+      <div class="reviews-wall">
+        <h2 class="reviews-title">What customers say</h2>
+        <figure class="testimonial-feature">
+          <blockquote>Came in dragging my exhaust and within half an hour had it welded.</blockquote>
+          <figcaption><span class="avatar" aria-hidden="true">AP</span>Amy Pearson &middot; Google review</figcaption>
+        </figure>
+        <div class="review-cards">
+          <figure class="review">
             <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-            <blockquote>
-              &ldquo;I found the most unbelievably talented artist of an auto body shop that anyone
+            <blockquote>&ldquo;I found the most unbelievably talented artist of an auto body shop that anyone
               could ever hope for. Go see Kris at Bello Automotive for all your automotive and
-              motorcycle painting needs. He's a personable guy and amazingly talented painter/artist.&rdquo;
-            </blockquote>
-            <figcaption>Ernie Austin Jr &middot; Google review</figcaption>
-          </div>
-        </figure>
-        <figure class="card testimonial">
-          <div class="card-body">
+              motorcycle painting needs. He's a personable guy and amazingly talented painter/artist.&rdquo;</blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">EA</span>Ernie Austin Jr</figcaption>
+          </figure>
+          <figure class="review">
             <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-            <blockquote>
-              &ldquo;Was in a pinch and I couldn't find anyone else. Luckily, I found Bello Automotive.
+            <blockquote>&ldquo;Was in a pinch and I couldn't find anyone else. Luckily, I found Bello Automotive.
               &hellip; Kris was very helpful, communicative, and always made sure I was in the loop of
-              everything that was happening. Price was good, better than I expected!&rdquo;
-            </blockquote>
-            <figcaption>Joseph Resto Rosa &middot; Google review</figcaption>
-          </div>
-        </figure>
-        <figure class="card testimonial">
-          <div class="card-body">
+              everything that was happening. Price was good, better than I expected!&rdquo;</blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">JR</span>Joseph Resto Rosa</figcaption>
+          </figure>
+          <figure class="review">
             <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-            <blockquote>
-              &ldquo;The best customer service you'll ever find at an automotive shop, extremely
-              knowledgeable and friendly, you won't find a more honest place to bring your car.&rdquo;
-            </blockquote>
-            <figcaption>Ryan Miranda &middot; Google review</figcaption>
-          </div>
-        </figure>
+            <blockquote>&ldquo;The best customer service you'll ever find at an automotive shop, extremely
+              knowledgeable and friendly, you won't find a more honest place to bring your car.&rdquo;</blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">RM</span>Ryan Miranda</figcaption>
+          </figure>
+        </div>
       </div>
     </div>
   </section>
