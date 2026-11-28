@@ -454,6 +454,95 @@ a.card:hover { transform: translateY(-2px); border-color: rgba(255, 185, 46, 0.5
   border-radius: var(--radius);
 }
 
+/* ---------- Meet Kris: stats, timeline, certs ---------- */
+
+.kris-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 22px 0 26px; }
+.kris-stats div {
+  padding: 14px 14px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.kris-stats dt { order: 2; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.kris-stats dd {
+  margin: 0 0 2px;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 2.7rem);
+  font-weight: 700;
+  line-height: 1;
+  background: var(--fire);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  font-variant-numeric: tabular-nums;
+}
+.kris-stats div { display: flex; flex-direction: column-reverse; }
+
+.kris-timeline { list-style: none; margin: 0 0 22px; padding: 0 0 0 4px; position: relative; display: grid; gap: 16px; }
+.kris-timeline::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: linear-gradient(var(--accent), var(--red));
+  border-radius: 2px;
+}
+.kris-timeline li { position: relative; display: grid; grid-template-columns: 74px 1fr; gap: 12px; padding-left: 26px; }
+.kris-timeline li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 5px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 3px solid var(--accent);
+}
+.kt-year { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; letter-spacing: 0.04em; color: var(--accent); line-height: 1.2; }
+.kt-text { color: var(--muted); font-size: 0.94rem; }
+
+.kris-certs { list-style: none; margin: 0 0 22px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.kris-certs li {
+  padding: 6px 12px 6px 28px;
+  position: relative;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.kris-certs li::before {
+  content: "\2713";
+  position: absolute;
+  left: 10px;
+  color: var(--green);
+  font-weight: 800;
+}
+
+.kris-quote {
+  margin: 0 0 24px;
+  padding: 4px 0 4px 18px;
+  border-left: 3px solid var(--accent);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .kris-stats { gap: 8px; }
+  .kris-stats div { padding: 12px 10px 10px; }
+  .kris-stats dt { font-size: 0.64rem; letter-spacing: 0.04em; }
+  .kris-timeline li { grid-template-columns: 56px 1fr; }
+}
+
+[data-theme="light"] .kris-stats dd { background: linear-gradient(180deg, #f59e0b, #ea580c 55%, #dc2616); -webkit-background-clip: text; background-clip: text; }
+
 /* ---------- Featured work: broken grid ---------- */
 /* First tile spans 2x2, last spans 2 — a hero shot instead of a flat wall */
 .featured-grid { grid-template-columns: repeat(4, 1fr); }

@@ -93,6 +93,33 @@
     });
   })();
 
+  /* ---------- Count-up numbers ---------- */
+  // [data-count] numbers tick up from data-from (default 0) when first seen.
+  // The final value is already in the HTML, so no-JS and reduced-motion
+  // visitors simply see it.
+
+  (function countUp() {
+    var els = document.querySelectorAll("[data-count]");
+    if (!els.length || !("IntersectionObserver" in window)) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        var el = en.target, to = +el.dataset.count, from = +(el.dataset.from || 0);
+        var t0 = null, dur = 1100;
+        (function tick(t) {
+          if (t0 === null) t0 = t;
+          var k = Math.min(1, (t - t0) / dur);
+          var eased = 1 - Math.pow(1 - k, 3);
+          el.textContent = Math.round(from + (to - from) * eased);
+          if (k < 1) requestAnimationFrame(tick);
+        })(performance.now());
+      });
+    }, { threshold: 0.6 });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+
   /* ---------- Hero embers ---------- */
   // Sparks drifting up off the emblem, like the grinder's going in the back.
   // Cheap: ~50 particles, paused off-screen / in background tabs, and skipped
