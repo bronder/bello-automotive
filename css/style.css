@@ -1043,6 +1043,73 @@ textarea { min-height: 110px; resize: vertical; }
   font-weight: 600;
 }
 
+/* Contact page: actions first */
+.contact-page .section-head .shop-status { margin-top: 4px; }
+.contact-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 26px; }
+.action-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 22px 20px 20px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.action-card:hover { color: var(--ink); transform: translateY(-3px); border-color: var(--accent); box-shadow: var(--shadow); }
+.ac-ico {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  background: var(--fire-hot);
+  color: var(--on-fire);
+}
+.ac-label { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+.ac-value { font-family: var(--font-display); font-size: 1.55rem; font-weight: 700; letter-spacing: 0.02em; line-height: 1.1; }
+.ac-value--sm { font-family: var(--font-body); font-size: 0.95rem; font-weight: 700; overflow-wrap: anywhere; }
+.ac-sub { font-size: 0.85rem; color: var(--muted); }
+.ac-qr { display: none; }
+@media (min-width: 900px) and (pointer: fine) {
+  /* texting from a desktop means scanning with the phone */
+  .action-card--text .ac-qr { display: block; position: absolute; top: 16px; right: 16px; width: 72px; height: 72px; border-radius: 6px; background: #fff; }
+}
+
+.hours-table { width: 100%; border-collapse: collapse; margin-bottom: 22px; }
+.hours-table th, .hours-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; font-size: 0.95rem; }
+.hours-table th { font-weight: 600; color: var(--ink); }
+.hours-table td { color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+.hours-table tr.is-today { background: rgba(255, 185, 46, 0.08); }
+.hours-table tr.is-today th, .hours-table tr.is-today td { color: var(--ink); font-weight: 800; }
+.today-tag {
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--fire-hot);
+  color: var(--on-fire);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  vertical-align: 2px;
+}
+.save-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 18px; }
+.save-contact p { margin: 0; color: var(--muted); font-size: 0.85rem; }
+.contact-social { margin: 0; font-size: 0.9rem; }
+.map-note { margin: 14px 0 0; color: var(--muted); font-size: 0.88rem; }
+.contact-grid--detail { grid-template-columns: 1fr 1.2fr; }
+
+@media (max-width: 960px) { .contact-actions { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) {
+  .contact-actions { grid-template-columns: 1fr; gap: 10px; }
+  .action-card { display: grid; grid-template-columns: 50px 1fr; column-gap: 14px; padding: 16px; }
+  .ac-ico { grid-row: span 3; margin: 0; }
+}
+
 .map-embed { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
 
 .map-embed iframe { display: block; width: 100%; height: 320px; border: 0; }

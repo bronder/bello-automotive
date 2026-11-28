@@ -234,6 +234,18 @@
   renderStatus();
   setInterval(renderStatus, 60000);
 
+  // Contact page hours table: mark today's row (shop's timezone)
+  (function markToday() {
+    var t = document.getElementById("hoursTable");
+    var now = shopNow();
+    if (!t || !now) return;
+    var row = t.querySelector('tr[data-day="' + now.day + '"]');
+    if (row) {
+      row.classList.add("is-today");
+      row.querySelector("th").insertAdjacentHTML("beforeend", ' <span class="today-tag">Today</span>');
+    }
+  })();
+
   /* ---------- Season bar ---------- */
   // The bike business is seasonal, so the pitch is too. June–Sept runs the
   // shop's real 10% motorcycle summer special; the rest of the year it's a

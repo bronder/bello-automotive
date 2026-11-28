@@ -1,0 +1,14 @@
+BEGIN:VCARD
+VERSION:3.0
+N:;Bello Automotive;;;
+X-ABShowAs:COMPANY
+FN:Bello Automotive
+ORG:Bello Automotive LLC
+TITLE:Kris — collision, custom paint, welding & fabrication
+TEL;TYPE=WORK,VOICE:+15084616432
+TEL;TYPE=CELL:+16109062640
+EMAIL;TYPE=WORK:krisfrombelloauto@gmail.com
+ADR;TYPE=WORK:;;27 Worcester Rd;Webster;MA;01570;USA
+URL:https://belloautomotive.com/
+NOTE:Hours: Mon–Fri 8–5, Sat 8–12, Sun closed.
+END:VCARD
