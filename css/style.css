@@ -2276,3 +2276,44 @@ body:has(.lightbox.open) .action-dock { display: none; }
 [data-theme="light"] .btn:focus-visible { outline-color: #241d12; }
 
 [data-theme="light"] ::selection { background: rgba(255, 138, 30, 0.35); color: #241d12; }
+
+/* ---------- Pinstripe flourishes ---------- */
+/* images/pinstripe.svg is a white-on-transparent mask, painted here with the
+   fire gradient so it follows the theme. Under every section heading, and a
+   wide one crowning the footer. */
+
+.section-head h1::after,
+.section-head h2::after,
+.reviews-title::after {
+  content: "";
+  display: block;
+  width: 230px;
+  height: 30px;
+  margin: 10px 0 -4px -14px;
+  background: var(--fire-hot);
+  -webkit-mask: url(../images/pinstripe.svg) center / 380px 40px no-repeat;
+  mask: url(../images/pinstripe.svg) center / 380px 40px no-repeat;
+}
+.section-head[style*="text-align:center"] h1::after,
+.section-head[style*="text-align:center"] h2::after { margin-inline: auto; }
+
+.site-footer { position: relative; }
+.site-footer::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -17px;
+  width: min(560px, 92vw);
+  height: 34px;
+  transform: translateX(-50%);
+  background: var(--fire-hot);
+  -webkit-mask: url(../images/pinstripe.svg) center / contain no-repeat;
+  mask: url(../images/pinstripe.svg) center / contain no-repeat;
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .section-head h1::after,
+  .section-head h2::after,
+  .reviews-title::after { width: 190px; height: 26px; -webkit-mask-size: 320px 34px; mask-size: 320px 34px; }
+}

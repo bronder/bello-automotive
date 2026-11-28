@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 64">
+  <!-- Kustom pinstripe flourish. Used as a CSS mask (white = paint), so the
+       site can fill it with the fire gradient in either theme. -->
+  <g id="half" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+    <!-- big teardrop curl off the center -->
+    <path stroke-width="3" d="M310 32 C 334 6, 378 6, 380 26 C 382 42, 356 46, 348 34 C 342 25, 352 18, 362 24"/>
+    <!-- lower counter-curl -->
+    <path stroke-width="2.4" d="M318 37 C 340 58, 392 58, 402 42 C 408 32, 398 26, 390 31"/>
+    <!-- long tapering pull -->
+    <path stroke-width="2.2" d="M388 32 C 430 30, 480 28, 520 30"/>
+    <path stroke-width="1.4" d="M520 30 C 548 31, 572 32, 596 32"/>
+    <!-- flick -->
+    <path stroke-width="1.8" d="M420 22 C 432 14, 446 14, 452 20"/>
+    <circle cx="462" cy="22" r="2.4" fill="#fff" stroke="none"/>
+  </g>
+  <use href="#half" transform="translate(600 0) scale(-1 1)"/>
+  <!-- center diamond -->
+  <path fill="#fff" d="M300 20 L310 32 L300 44 L290 32 Z"/>
+</svg>
