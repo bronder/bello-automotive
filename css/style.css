@@ -1129,6 +1129,53 @@ section[id] { scroll-margin-top: 92px; }
   section[id] { scroll-margin-top: 4.75rem; }
 }
 
+/* ---------- Phone action dock ---------- */
+/* Call / Text / Quote pinned under the thumb on phones; injected by theme.js */
+
+.action-dock { display: none; }
+
+@media (max-width: 760px) {
+  .action-dock {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    z-index: 60;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.5fr;
+    gap: 6px;
+    padding: 6px;
+    background: rgba(20, 17, 14, 0.94);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+    transition: transform 0.22s ease, opacity 0.22s ease;
+  }
+  .action-dock.is-tucked { transform: translateY(140%); opacity: 0; pointer-events: none; }
+  .dock-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 48px;
+    border-radius: 11px;
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 0.92rem;
+    background: var(--surface-2);
+  }
+  .dock-btn svg { color: var(--accent); flex: none; }
+  .dock-btn:hover, .dock-btn:active { color: var(--accent); }
+  .dock-btn.dock-primary { background: var(--fire-hot); color: var(--on-fire); font-weight: 800; }
+  .dock-btn.dock-primary svg { color: var(--on-fire); }
+  .dock-btn.dock-primary:hover { color: var(--on-fire); filter: brightness(1.08); }
+  body.has-dock { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+  body.has-dock .site-footer { margin-bottom: 0; }
+}
+
+[data-theme="light"] .action-dock { background: rgba(255, 253, 248, 0.95); box-shadow: 0 14px 30px rgba(87, 62, 27, 0.22); }
+
 /* ---------- Theme toggle ---------- */
 
 .theme-toggle {

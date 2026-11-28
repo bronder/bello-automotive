@@ -8,7 +8,7 @@ npx -y clean-css-cli -o css/style.min.css css/style.css
 npx -y terser js/theme.js -c -m -o js/theme.min.js
 npx -y terser js/quote.js -c -m -o js/quote.min.js
 
-stamp=$(date +%Y%m%d)
+stamp=${1:-$(date +%Y%m%d%H%M)}  # minute-level: two deploys in one day must not share an immutable-cached URL
 sed -i "s|css/style.min.css?v=[a-z0-9]*|css/style.min.css?v=$stamp|g; \
         s|js/theme.min.js?v=[a-z0-9]*|js/theme.min.js?v=$stamp|g; \
         s|js/quote.min.js?v=[a-z0-9]*|js/quote.min.js?v=$stamp|g" \
