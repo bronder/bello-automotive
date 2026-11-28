@@ -2061,6 +2061,69 @@ fieldset.form-step { margin: 0; min-width: 0; }
   .season-bar p { text-align: left; }
 }
 
+/* ---------- Resume an unfinished quote ---------- */
+
+.resume-quote {
+  position: fixed;
+  left: 22px;
+  bottom: 22px;
+  z-index: 56;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: min(460px, calc(100vw - 44px));
+  padding: 16px 44px 16px 18px;
+  border-radius: 16px;
+  background: rgba(23, 20, 17, 0.97);
+  border: 1px solid rgba(255, 185, 46, 0.45);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  transform: translateY(24px);
+  opacity: 0;
+  transition: transform 0.35s cubic-bezier(.2,.8,.2,1), opacity 0.35s ease;
+}
+.resume-quote.is-in { transform: none; opacity: 1; }
+.rq-bar { position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--surface-2); }
+.rq-bar span { display: block; height: 100%; background: var(--fire-hot); }
+.rq-body { min-width: 0; flex: 1; }
+.rq-body p { margin: 0; }
+.rq-kicker { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+.rq-what { font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.resume-quote .btn { flex: none; }
+.rq-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--muted);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.rq-close:hover { color: var(--accent); background: var(--surface-2); }
+body:has(.lightbox.open) .resume-quote { display: none; }
+[data-theme="light"] .resume-quote { background: rgba(255, 253, 248, 0.98); border-color: rgba(179, 68, 14, 0.4); box-shadow: 0 18px 40px rgba(87, 62, 27, 0.25); }
+
+/* a resume prompt outranks the generic QR nudge */
+body.has-resume .qr-card { display: none; }
+
+@media (max-width: 760px) {
+  /* sits just above the phone dock */
+  .resume-quote {
+    left: 10px;
+    right: 10px;
+    max-width: none;
+    bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+    padding: 12px 40px 12px 14px;
+  }
+  .rq-what { font-size: 0.9rem; }
+  body.has-dock.has-resume { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
+}
+
 /* ---------- Desktop scan-to-text card ---------- */
 
 .qr-card {

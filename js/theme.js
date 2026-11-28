@@ -94,19 +94,19 @@
   })();
 
   /* ---------- Count-up numbers ---------- */
-  // [data-count] numbers tick up from data-from (default 0) when first seen.
+  // [data-countup] numbers tick up from data-from (default 0) when first seen.
   // The final value is already in the HTML, so no-JS and reduced-motion
   // visitors simply see it.
 
   (function countUp() {
-    var els = document.querySelectorAll("[data-count]");
+    var els = document.querySelectorAll("[data-countup]");
     if (!els.length || !("IntersectionObserver" in window)) return;
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
         io.unobserve(en.target);
-        var el = en.target, to = +el.dataset.count, from = +(el.dataset.from || 0);
+        var el = en.target, to = +el.dataset.countup, from = +(el.dataset.from || 0);
         var t0 = null, dur = 1100;
         (function tick(t) {
           if (t0 === null) t0 = t;
@@ -309,6 +309,48 @@
       row.classList.add("is-today");
       row.querySelector("th").insertAdjacentHTML("beforeend", ' <span class="today-tag">Today</span>');
     }
+  })();
+
+  /* ---------- Resume an unfinished quote ---------- */
+  // quote.js autosaves drafts. If someone started one and wandered off to the
+  // gallery (or came back next week), bring it back to them on every page.
+  // Dismissing hides it for this visit only; the draft itself is kept.
+
+  (function resumeQuote() {
+    if (/\/quote(\.html)?$/.test(location.pathname)) return;
+    var d;
+    try {
+      if (sessionStorage.getItem("bello-resume-dismissed")) return;
+      d = JSON.parse(localStorage.getItem("bello-quote-draft") || "null");
+    } catch (e) { return; }
+    if (!d || !d.fields || Date.now() - (d.t || 0) > 30 * 864e5) return;
+    var f = d.fields;
+    var started = f.serviceType || f.vehicle || f.designIdea || f.custName ||
+      (d.parts || []).some(function (p) { return (p[0] + p[1]).trim(); });
+    if (!started) return;
+
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    var what = [f.serviceType, f.vehicle].filter(Boolean).map(esc).join(" &middot; ") || "Your request";
+    var step = Math.min(3, (+d.step || 0) + 1);
+
+    var el = document.createElement("aside");
+    el.className = "resume-quote";
+    el.setAttribute("aria-label", "Unfinished quote");
+    el.innerHTML =
+      '<div class="rq-bar" aria-hidden="true"><span style="width:' + Math.round(step / 3 * 100) + '%"></span></div>' +
+      '<div class="rq-body"><p class="rq-kicker">Pick up your quote &middot; step ' + step + ' of 3</p>' +
+      '<p class="rq-what">' + what + '</p></div>' +
+      '<a class="btn btn-primary btn-sm" href="/quote">Finish it <span aria-hidden="true">&rarr;</span></a>' +
+      '<button type="button" class="rq-close" aria-label="Not now">&times;</button>';
+    document.body.appendChild(el);
+    document.body.classList.add("has-resume");
+    requestAnimationFrame(function () { el.classList.add("is-in"); });
+
+    el.querySelector(".rq-close").addEventListener("click", function () {
+      el.remove();
+      document.body.classList.remove("has-resume");
+      try { sessionStorage.setItem("bello-resume-dismissed", "1"); } catch (e) { /* ignore */ }
+    });
   })();
 
   /* ---------- Season bar ---------- */

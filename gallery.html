@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.min.css?v=202611281220">
-  <script src="js/theme.min.js?v=202611281220" defer></script>
+  <link rel="stylesheet" href="css/style.min.css?v=202611281221">
+  <script src="js/theme.min.js?v=202611281221" defer></script>
 </head>
 <body>
 
@@ -7702,7 +7702,7 @@
         c.className = "filter-count";
         c.textContent = n;
         btn.appendChild(c);
-        btn.dataset.count = n;
+        btn.dataset.total = n;
       });
 
       var summary = document.getElementById("filterSummary");
@@ -7720,9 +7720,9 @@
 
         // A line that turns browsing into asking
         if (f === "all") {
-          summary.innerHTML = "All " + btn.dataset.count + " photos. Pick a kind of work to narrow it down.";
+          summary.innerHTML = "All " + btn.dataset.total + " photos. Pick a kind of work to narrow it down.";
         } else {
-          summary.innerHTML = "<strong>" + btn.dataset.count + "</strong> " + labelOf(btn) +
+          summary.innerHTML = "<strong>" + btn.dataset.total + "</strong> " + labelOf(btn) +
             ' photos. <a class="text-link" href="/quote?service=' + serviceFor(f) +
             '">Want this kind of work done? Get a price &rarr;</a>';
         }
