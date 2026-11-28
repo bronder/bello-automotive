@@ -1194,6 +1194,73 @@ section[id] { scroll-margin-top: 92px; }
   section[id] { scroll-margin-top: 4.75rem; }
 }
 
+/* ---------- Work reel (homepage, under the hero) ---------- */
+/* Two identical tracks slide left as one; when the first has fully left, the
+   second sits exactly where it started, so the loop is seamless. */
+
+.reel {
+  position: relative;
+  padding: 18px 0 16px;
+  border-bottom: 1px solid var(--border);
+  background: #0a0807;
+}
+.reel-viewport {
+  display: flex;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.reel-track {
+  flex: none;
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  padding: 0 12px 0 0;
+  list-style: none;
+  animation: reel 80s linear infinite;
+}
+.reel:hover .reel-track,
+.reel:focus-within .reel-track { animation-play-state: paused; }
+.reel-track img {
+  height: 220px;
+  width: auto;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+@keyframes reel { to { transform: translateX(-100%); } }
+
+.reel-link {
+  position: absolute;
+  right: 20px;
+  bottom: 30px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgba(10, 8, 7, 0.86);
+  border: 1px solid rgba(255, 185, 46, 0.5);
+  backdrop-filter: blur(6px);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent-soft);
+}
+.reel-link:hover { background: var(--fire-hot); color: var(--on-fire); border-color: transparent; }
+
+@media (max-width: 640px) {
+  .reel { padding: 12px 0; }
+  .reel-track { gap: 8px; padding-right: 8px; animation-duration: 60s; }
+  .reel-track img { height: 150px; border-radius: 8px; }
+  .reel-link { right: 12px; bottom: 20px; font-size: 0.78rem; padding: 7px 12px; }
+}
+
+/* Reduced motion: no autoplay — a plain swipeable row instead */
+@media (prefers-reduced-motion: reduce) {
+  .reel-viewport { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .reel-track[aria-hidden="true"] { display: none; }
+}
+
+[data-theme="light"] .reel { background: var(--bg-alt); }
+[data-theme="light"] .reel-link { background: rgba(255, 253, 248, 0.9); color: var(--accent); border-color: rgba(179, 68, 14, 0.45); }
+
 /* ---------- FAQ (services page) ---------- */
 
 .faq-layout { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
