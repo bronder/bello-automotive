@@ -1140,6 +1140,70 @@ section[id] { scroll-margin-top: 92px; }
   section[id] { scroll-margin-top: 4.75rem; }
 }
 
+/* ---------- FAQ (services page) ---------- */
+
+.faq-layout { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
+.faq-aside { position: sticky; top: 110px; }
+.faq-ask {
+  display: grid;
+  gap: 6px;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.faq-ask strong { color: var(--ink); font-size: 1rem; }
+
+.faq-list { display: grid; gap: 10px; }
+.faq {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.faq[open] { border-color: rgba(255, 185, 46, 0.45); }
+.faq summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: var(--ink);
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: "";
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background:
+    linear-gradient(var(--accent), var(--accent)) center / 10px 2px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) center / 2px 10px no-repeat;
+  transition: transform 0.25s ease, background-size 0.25s ease;
+}
+.faq[open] summary::after {
+  transform: rotate(180deg);
+  background-size: 10px 2px, 2px 0;
+}
+.faq summary:hover { color: var(--accent); }
+.faq summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 12px; }
+.faq-a { padding: 0 20px 4px; color: var(--muted); }
+.faq[open] .faq-a { animation: step-in 0.25s ease both; }
+
+@media (max-width: 960px) {
+  .faq-layout { grid-template-columns: 1fr; }
+  .faq-aside { position: static; }
+}
+
 /* ---------- Job tiles (homepage services → quote deep links) ---------- */
 
 .job-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
