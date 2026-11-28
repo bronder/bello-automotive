@@ -39,9 +39,17 @@ Legacy mirror: https://bronder.github.io/bello-automotive/ via
 | `quote.html` | **Quote Request** — general intake form (type-of-work select, works for paint/collision/welding/repair) |
 | `contact.html` | Phones, email, hours, socials, Google Maps embed |
 
-The quote form is fully client-side: it builds a plain-text request and offers
-**Email to shop**, **Copy**, and **Download (.txt)**. Photos are attached to the
-email/text separately, same as the original intake flow.
+The quote form (`js/quote.js`) is a client-side **3-step wizard**: (1) the job —
+tap-a-tile service picker, motorcycle/car/parts toggle, vehicle, and paint
+style/finish shown only for paint-type jobs; (2) the details — description,
+damage, parts list, timeline; (3) contact info and send. Each step validates
+before moving on; a final-send error jumps back to the step with the bad field.
+Progress autosaves to `localStorage` (`bello-quote-draft`, 30-day expiry) and is
+cleared on send. `?service=<slug>` preselects a job tile (homepage job tiles,
+services page, gallery CTAs all use it). It sends via Web3Forms, with a
+mailto fallback; after a successful send the form is replaced by a next-steps
+screen whose main button opens Messages pre-addressed to the shop with a
+pre-written note (`sms:+15084616432?&body=…`) so the customer texts their photos.
 
 ## Images
 
@@ -115,6 +123,27 @@ aria-label/pressed state and the `theme-color` meta in sync. The light theme
 swaps to warm paper tones with burnt-orange accents (bright gold fails
 contrast on white); the footer stays dark in both themes.
 
+**Site-wide chrome in `js/theme.js`** (besides the theme toggle and mobile menu):
+
+- **Phone action dock** — Call / Text / Free quote fixed at the bottom on
+  screens ≤760px (on `/quote` it becomes Call / Photos / Finish quote); tucks
+  away while a form field has focus and under the gallery lightbox.
+- **Live shop status** — any element with `data-shop-status` gets "Open now ·
+  until 5 PM" / "Closed now · opens Monday at 8 AM", computed from the hours in
+  `HOURS` in America/New_York time. Update `HOURS` if the shop's hours change.
+- **Hero embers** — a small canvas particle effect on the homepage hero;
+  paused off-screen and skipped for `prefers-reduced-motion`.
+
+**Homepage:** work reel (16 thumbnails in `images/strip/`, 440px tall, made
+from the full images) under the hero; job tiles that deep-link into the quote
+wizard; reviews scoreboard (5.0 / 18 reviews — update the count and bars in
+`index.html` and the hero badge when the Google listing changes).
+
+**Gallery:** masonry layout computed from each `<img>`'s width/height
+attributes (keep those accurate when adding photos), quote tiles inserted
+every 14 visible photos, and a lightbox "Get a price" button mapped from the
+photo's `data-cat` to a quote service.
+
 ## Still open
 
 - **Photos & videos** — Sept 2026 iCloud drop added 236 gallery photos incl.
@@ -146,6 +175,7 @@ cd bello-automotive && python -m http.server 8080
 
 ## Deploy note
 
-When changing `css/style.css` or any `js/*.js`, bump the `?v=` query on those asset
-references in the HTML pages (search for `v=2026`) so returning visitors do not get
-stale cached assets from GitHub Pages (10-minute CDN + browser caching).
+After changing `css/style.css` or any `js/*.js`, run `tools/minify.sh`: it
+rebuilds the `.min` files and stamps a fresh `?v=` (to the minute) on their
+references in every page. Assets are served with a 1-year immutable cache
+(`_headers`), so a stale stamp means returning visitors keep old CSS/JS.
