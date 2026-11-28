@@ -44,7 +44,7 @@
   }
 
   function val(id) {
-    if (id === "serviceType" || id === "vehicleKind") return radio(id);
+    if (id === "serviceType" || id === "vehicleKind" || id === "insured" || id === "drivable") return radio(id);
     var el = document.getElementById(id);
     return el ? el.value.trim() : "";
   }
@@ -58,8 +58,20 @@
     return PAINT_SERVICES.indexOf(radio("serviceType")) !== -1;
   }
 
+  function isCollision() {
+    return radio("serviceType") === "Collision repair";
+  }
+
+  function isInsured() {
+    return isCollision() && radio("insured") === "Yes";
+  }
+
+  // Conditional fields: paint questions for paint-type jobs, the insurance
+  // panel only for collision (and insurer/claim only when insured)
   function syncPaintFields() {
     paintFields.hidden = !isPaintJob();
+    document.getElementById("collisionFields").hidden = !isCollision();
+    document.getElementById("insuranceFields").hidden = !isInsured();
   }
 
   /* ---------- Dynamic "Parts / Work Needed" rows ---------- */
@@ -143,6 +155,14 @@
     text += line("Type of work", val("serviceType"));
     text += line("Coming in", val("vehicleKind"));
     text += line("Vehicle", val("vehicle"));
+    if (isCollision()) {
+      text += line("Insurance", val("insured"));
+      if (isInsured()) {
+        text += line("Insurance company", val("insurer"));
+        text += line("Claim number", val("claimNo"));
+      }
+      text += line("Drivable", val("drivable"));
+    }
     if (isPaintJob()) {
       text += line("Paint style", val("paintStyle"));
       text += line("Finish", val("finish"));
@@ -325,7 +345,7 @@
   });
 
   form.addEventListener("change", function (e) {
-    if (e.target.name === "serviceType") syncPaintFields();
+    if (e.target.name === "serviceType" || e.target.name === "insured") syncPaintFields();
   });
 
   /* ---------- Draft autosave ---------- */
@@ -422,6 +442,8 @@
 
     var payload = Object.fromEntries(new FormData(form));
     if (!isPaintJob()) { delete payload.paintStyle; delete payload.finish; }
+    if (!isCollision()) { delete payload.insured; delete payload.drivable; }
+    if (!isInsured()) { delete payload.insurer; delete payload.claimNo; }
     payload.access_key = WEB3FORMS_KEY;
     payload.subject = subject();
     payload.from_name = "Bello Automotive website";
@@ -473,6 +495,15 @@
     // sms: links go nowhere useful on most desktops
     var coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
     document.getElementById("sentDesk").hidden = coarse;
+
+    // Collision jobs: the photos (and paperwork) that matter most go first
+    var list = sent.querySelector(".sent-checklist");
+    list.querySelectorAll(".dyn").forEach(function (li) { li.remove(); });
+    if (isCollision()) {
+      list.insertAdjacentHTML("afterbegin",
+        '<li class="dyn"><strong>The damage from three angles</strong>: straight on and both sides</li>' +
+        (isInsured() ? '<li class="dyn"><strong>The insurance estimate</strong>, if the adjuster already wrote one</li>' : ""));
+    }
 
     form.hidden = true;
     progress.hidden = true;

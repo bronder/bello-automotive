@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.min.css?v=202611281217">
-  <script src="js/theme.min.js?v=202611281217" defer></script>
+  <link rel="stylesheet" href="css/style.min.css?v=202611281218">
+  <script src="js/theme.min.js?v=202611281218" defer></script>
 </head>
 <body>
 
@@ -123,6 +123,37 @@
           <div class="field">
             <label for="vehicle">Year / make / model</label>
             <input type="text" id="vehicle" name="vehicle" placeholder="e.g. 2021 Harley Street Glide">
+          </div>
+
+          <div class="collision-panel" id="collisionFields" hidden>
+            <p class="collision-note"><strong>Your car, your choice of shop.</strong> In Massachusetts your
+              insurer can't require you to use their shop. Kris works with the adjuster directly.</p>
+            <div class="field">
+              <span class="field-label" id="insured-label">Going through insurance?</span>
+              <div class="seg" role="radiogroup" aria-labelledby="insured-label">
+                <label><input type="radio" name="insured" value="Yes"><span>Yes</span></label>
+                <label><input type="radio" name="insured" value="No, paying myself"><span>No, paying myself</span></label>
+                <label><input type="radio" name="insured" value="Not sure yet"><span>Not sure</span></label>
+              </div>
+            </div>
+            <div class="field-row insurance-only" id="insuranceFields" hidden>
+              <div class="field">
+                <label for="insurer">Insurance company</label>
+                <input type="text" id="insurer" name="insurer" placeholder="e.g. Arbella, Safety, Progressive">
+              </div>
+              <div class="field">
+                <label for="claimNo">Claim number <span class="opt">(if you have one)</span></label>
+                <input type="text" id="claimNo" name="claimNo" placeholder="Optional">
+              </div>
+            </div>
+            <div class="field">
+              <span class="field-label" id="drivable-label">Is it drivable?</span>
+              <div class="seg" role="radiogroup" aria-labelledby="drivable-label">
+                <label><input type="radio" name="drivable" value="Yes"><span>Yes</span></label>
+                <label><input type="radio" name="drivable" value="No"><span>No</span></label>
+                <label><input type="radio" name="drivable" value="Not sure"><span>Not sure</span></label>
+              </div>
+            </div>
           </div>
 
           <div class="field-row paint-only" id="paintFields">
@@ -344,6 +375,6 @@
     </div>
   </footer>
 
-  <script src="js/quote.min.js?v=202611281217"></script>
+  <script src="js/quote.min.js?v=202611281218"></script>
 </body>
 </html>
