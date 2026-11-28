@@ -55,6 +55,118 @@
     });
   }
 
+  /* ---------- Hero embers ---------- */
+  // Sparks drifting up off the emblem, like the grinder's going in the back.
+  // Cheap: ~50 particles, paused off-screen / in background tabs, and skipped
+  // entirely for reduced-motion users.
+
+  (function embers() {
+    var hero = document.querySelector(".hero");
+    if (!hero || !window.requestAnimationFrame) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    var canvas = document.createElement("canvas");
+    canvas.className = "hero-embers";
+    canvas.setAttribute("aria-hidden", "true");
+    hero.insertBefore(canvas, hero.firstChild);
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    var W = 0, H = 0, dpr = 1, parts = [], running = false, visible = true, last = 0;
+    var art = hero.querySelector(".hero-art");
+    var srcX = 0.72, srcY = 0.62; // spawn focus (fraction of hero), re-measured on resize
+
+    function measure() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = hero.clientWidth;
+      H = hero.clientHeight;
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (art) {
+        var hr = hero.getBoundingClientRect(), ar = art.getBoundingClientRect();
+        srcX = (ar.left + ar.width / 2 - hr.left) / W;
+        srcY = (ar.top + ar.height * 0.7 - hr.top) / H;
+      }
+    }
+
+    function spawn(initial) {
+      var spread = Math.min(W * 0.32, 260);
+      return {
+        x: srcX * W + (Math.random() - 0.5) * spread * 2,
+        y: initial ? Math.random() * H : srcY * H + Math.random() * 60,
+        vy: 18 + Math.random() * 46,          // px / s upward
+        sway: Math.random() * Math.PI * 2,
+        swayAmp: 6 + Math.random() * 18,
+        r: 0.8 + Math.random() * 2.2,
+        life: 0,
+        max: 3 + Math.random() * 4.5          // seconds
+      };
+    }
+
+    function init() {
+      measure();
+      var n = W < 640 ? 30 : 70;
+      parts = [];
+      for (var i = 0; i < n; i++) parts.push(spawn(true));
+    }
+
+    function frame(t) {
+      if (!running) return;
+      var dt = Math.min(0.05, (t - (last || t)) / 1000);
+      last = t;
+      var light = root.dataset.theme === "light";
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalCompositeOperation = light ? "source-over" : "lighter";
+      for (var i = 0; i < parts.length; i++) {
+        var p = parts[i];
+        p.life += dt;
+        p.y -= p.vy * dt;
+        p.sway += dt * 1.6;
+        var x = p.x + Math.sin(p.sway) * p.swayAmp;
+        var k = p.life / p.max;               // 0 → 1 across its life
+        if (k >= 1 || p.y < -10) { parts[i] = spawn(false); continue; }
+        // gold when young, cooling to ember red; fade in fast, out slow
+        var a = (k < 0.12 ? k / 0.12 : 1 - (k - 0.12) / 0.88) * (0.55 + 0.45 * Math.sin(t / 90 + i));
+        var g = Math.round(215 - 150 * k), b = Math.round(70 - 50 * k);
+        ctx.fillStyle = "rgba(255," + g + "," + b + "," + (a * (light ? 0.6 : 1)).toFixed(3) + ")";
+        ctx.beginPath();
+        ctx.arc(x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+        if (!light && p.r > 1.4) {            // a soft glow on the bigger sparks
+          ctx.fillStyle = "rgba(255," + g + ",40," + (a * 0.16).toFixed(3) + ")";
+          ctx.beginPath();
+          ctx.arc(x, p.y, p.r * 4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function setRunning(on) {
+      on = on && visible && !document.hidden;
+      if (on === running) return;
+      running = on;
+      last = 0;
+      if (on) requestAnimationFrame(frame);
+    }
+
+    init();
+    var resizeTimer;
+    window.addEventListener("resize", function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(init, 150);
+    });
+    document.addEventListener("visibilitychange", function () { setRunning(true); });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+        setRunning(true);
+      }).observe(hero);
+    }
+    setRunning(true);
+  })();
+
   /* ---------- Live shop status (open now / opens at…) ---------- */
   // Hours are the shop's real hours in Webster, MA (Eastern time), whatever
   // timezone the visitor is in: M–F 8–5, Sat 8–12, Sun closed.
