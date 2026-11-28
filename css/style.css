@@ -538,6 +538,49 @@ a.card:hover { transform: translateY(-2px); border-color: rgba(255, 185, 46, 0.5
 
 .filter-btn.active { background: var(--fire-hot); color: var(--on-fire); border-color: transparent; }
 
+.filter-count {
+  display: inline-block;
+  margin-left: 8px;
+  min-width: 22px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 0.72rem;
+  letter-spacing: 0;
+  text-align: center;
+}
+.filter-btn.active .filter-count { background: rgba(36, 17, 5, 0.18); color: var(--on-fire); }
+
+.filter-summary { margin: -12px 0 24px; color: var(--muted); font-size: 0.92rem; min-height: 1.5em; }
+.filter-summary strong { color: var(--ink); }
+.filter-summary .text-link { margin-left: 4px; }
+@media (max-width: 640px) { .filter-summary { margin: -6px 0 18px; font-size: 0.86rem; } }
+
+/* Services: quote link + "see the work" side by side */
+.family-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin: 0; }
+.see-work {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.see-work::before {
+  content: "";
+  width: 14px;
+  height: 11px;
+  border: 2px solid currentColor;
+  border-radius: 3px;
+  box-shadow: inset 0 -4px 0 -2px currentColor;
+  opacity: 0.8;
+}
+.see-work:hover { border-color: var(--accent); color: var(--accent); }
+
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
