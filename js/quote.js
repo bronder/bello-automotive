@@ -33,6 +33,7 @@
   var progress = document.getElementById("wizardProgress");
   var bar = document.getElementById("wizardBar");
   var paintFields = document.getElementById("paintFields");
+  var sent = document.getElementById("quoteSent");
   var current = 0;
 
   /* ---------- Field helpers ---------- */
@@ -332,6 +333,7 @@
   // later. Keep what they typed on this device until they send it.
 
   function saveDraft() {
+    if (!sent.hidden) return; // nothing to keep once it's been sent
     try {
       var data = { step: current, fields: {}, parts: partRows(), t: Date.now() };
       form.querySelectorAll("input[name], select[name], textarea[name]").forEach(function (el) {
@@ -353,6 +355,7 @@
   }
 
   function clearDraft() {
+    clearTimeout(saveTimer); // a pending debounced save must not resurrect it
     try { localStorage.removeItem(DRAFT_KEY); } catch (e) { /* ignore */ }
   }
 
@@ -438,10 +441,7 @@
       .then(function (data) {
         if (!data.success) throw new Error(data.message || "Submission failed");
         clearDraft();
-        form.dispatchEvent(new CustomEvent("quote:sent", {
-          detail: { name: val("custName"), service: val("serviceType"), vehicle: val("vehicle"), sms: SHOP_SMS }
-        }));
-        flashStatus("Sent! Kris will text or call you back. Now text your photos to (508) 461-6432.", true);
+        showSent();
       })
       .catch(function () {
         flashStatus("Couldn't send automatically — no worries: use the email option below, or call/text (508) 461-6432.", false);
@@ -450,6 +450,49 @@
         sendBtn.disabled = false;
         sendBtn.textContent = label;
       });
+  });
+
+  /* ---------- Sent: hand off to photos ---------- */
+  // The request without photos is half a request. Swap the whole form for a
+  // next-steps screen whose main button opens a pre-written text to the shop.
+
+
+  function showSent() {
+    var first = val("custName").split(/\s+/)[0];
+    var job = [val("serviceType"), val("vehicle")].filter(Boolean).join(", ");
+    var body = "Hi Kris, it's " + (val("custName") || "me") + ". Just sent a quote request" +
+      (job ? " (" + job + ")" : "") + " from the website. Photos attached:";
+
+    document.getElementById("sentName").textContent = first ? ", " + first : "";
+    // "?&body=" is the form both iOS Messages and Android accept
+    document.getElementById("sentSms").href = "sms:" + SHOP_SMS + "?&body=" + encodeURIComponent(body);
+    document.getElementById("sentEmail").href = "mailto:" + SHOP_EMAIL +
+      "?subject=" + encodeURIComponent("Photos for my quote — " + (val("custName") || "website request")) +
+      "&body=" + encodeURIComponent(body.replace("Photos attached:", "Photos attached."));
+
+    // sms: links go nowhere useful on most desktops
+    var coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+    document.getElementById("sentDesk").hidden = coarse;
+
+    form.hidden = true;
+    progress.hidden = true;
+    sent.hidden = false;
+    sent.scrollIntoView({ behavior: "smooth", block: "start" });
+    sent.focus({ preventScroll: true });
+  }
+
+  document.getElementById("sentAgain").addEventListener("click", function () {
+    form.reset();
+    partList.innerHTML = "";
+    addPartRow();
+    statusEl.textContent = "";
+    document.getElementById("draftNote").hidden = true;
+    document.getElementById("servicePreset").hidden = true;
+    sent.hidden = true;
+    form.hidden = false;
+    progress.hidden = false;
+    syncPaintFields();
+    showStep(0);
   });
 
   /* ---------- Init ---------- */
