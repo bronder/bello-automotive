@@ -1129,6 +1129,43 @@ section[id] { scroll-margin-top: 92px; }
   section[id] { scroll-margin-top: 4.75rem; }
 }
 
+/* ---------- Live shop status ---------- */
+
+.shop-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 22px 0 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.shop-status .status-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.shop-status.is-open { color: var(--ink); }
+.shop-status.is-open .status-dot {
+  background: var(--green);
+  box-shadow: 0 0 0 0 rgba(63, 189, 133, 0.6);
+  animation: status-pulse 2s ease-out infinite;
+}
+.shop-status.is-closed .status-dot { background: var(--orange); }
+
+@keyframes status-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(63, 189, 133, 0.55); }
+  70% { box-shadow: 0 0 0 9px rgba(63, 189, 133, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(63, 189, 133, 0); }
+}
+
+.shop-status--inline { display: flex; margin-top: 8px; font-size: 0.85rem; }
+.shop-status--center { display: flex; justify-content: center; text-align: center; margin: -10px auto 22px; max-width: 780px; }
+
 /* ---------- Phone action dock ---------- */
 /* Call / Text / Quote pinned under the thumb on phones; injected by theme.js */
 

@@ -55,6 +55,72 @@
     });
   }
 
+  /* ---------- Live shop status (open now / opens at…) ---------- */
+  // Hours are the shop's real hours in Webster, MA (Eastern time), whatever
+  // timezone the visitor is in: M–F 8–5, Sat 8–12, Sun closed.
+
+  var HOURS = { 1: [8, 17], 2: [8, 17], 3: [8, 17], 4: [8, 17], 5: [8, 17], 6: [8, 12] };
+  var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+  function fmtHour(h) {
+    return (h % 12 || 12) + (h < 12 ? " AM" : " PM");
+  }
+
+  function shopNow() {
+    try {
+      var parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/New_York", weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23"
+      }).formatToParts(new Date());
+      var o = {};
+      parts.forEach(function (p) { o[p.type] = p.value; });
+      return {
+        day: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(o.weekday),
+        mins: parseInt(o.hour, 10) * 60 + parseInt(o.minute, 10)
+      };
+    } catch (e) { return null; }
+  }
+
+  function shopStatus() {
+    var now = shopNow();
+    if (!now || now.day < 0) return null;
+    var today = HOURS[now.day];
+    if (today && now.mins >= today[0] * 60 && now.mins < today[1] * 60) {
+      var left = today[1] * 60 - now.mins;
+      return {
+        open: true,
+        text: left <= 60
+          ? "Open now · closes at " + fmtHour(today[1]) + " — call or text now"
+          : "Open now · until " + fmtHour(today[1]) + " today"
+      };
+    }
+    // find the next opening
+    for (var i = 0; i < 8; i++) {
+      var d = (now.day + i) % 7;
+      var h = HOURS[d];
+      if (!h) continue;
+      if (i === 0 && now.mins >= h[0] * 60) continue;
+      var when = i === 0 ? "today" : i === 1 ? "tomorrow" : DAYS[d];
+      return {
+        open: false,
+        text: "Closed now · opens " + when + " at " + fmtHour(h[0]) + " — a quote sent now is waiting when Kris opens up"
+      };
+    }
+    return null;
+  }
+
+  function renderStatus() {
+    var s = shopStatus();
+    document.querySelectorAll("[data-shop-status]").forEach(function (el) {
+      if (!s) { el.hidden = true; return; }
+      el.classList.toggle("is-open", s.open);
+      el.classList.toggle("is-closed", !s.open);
+      el.innerHTML = '<span class="status-dot" aria-hidden="true"></span>' + s.text;
+      el.hidden = false;
+    });
+  }
+  renderStatus();
+  setInterval(renderStatus, 60000);
+
   /* ---------- Phone action dock (Call / Text / Quote) ---------- */
   // Most visitors are on a phone, standing next to the problem. Put the three
   // ways to reach Kris under their thumb on every page.
