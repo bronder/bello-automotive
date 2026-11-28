@@ -19,8 +19,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="images/bello-logo-full.webp" fetchpriority="high">
-  <link rel="stylesheet" href="css/style.min.css?v=202611281144">
-  <script src="js/theme.min.js?v=202611281144" defer></script>
+  <link rel="stylesheet" href="css/style.min.css?v=202611281145">
+  <script src="js/theme.min.js?v=202611281145" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -155,52 +155,65 @@
     </div>
   </section>
 
-  <!-- ================= Services teaser ================= -->
+  <!-- ================= Services: pick a job, land in the quote ================= -->
   <section class="section">
     <div class="container">
       <div class="section-head">
-        <h2>Services</h2>
-        <p>A rock chip on Monday, a show tank on Friday. Cars, bikes, loose parts, whole vehicles.</p>
+        <h2>What are you bringing in?</h2>
+        <p>A rock chip on Monday, a show tank on Friday. Cars, bikes, loose parts, whole vehicles.
+           Tap the job and the quote starts right there.</p>
       </div>
-      <div class="grid grid-3">
-        <div class="card">
-          <div class="card-body">
-            <h3>Collision Repair</h3>
-            <p>Insurance claims handled start to finish — we deal with the adjuster directly, so you don't have to. Disassembly, paint, and polish all happen in the same shop, and the car or bike comes back looking like the bad day never happened.</p>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-body">
-            <h3>Custom Paint</h3>
-            <p>Candy, flake, murals, gold leaf. Almost all of it mixed in House of Kolor. Bring a photo, a sketch, or just an idea.</p>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-body">
-            <h3>Welding &amp; Fabrication</h3>
-            <p>Custom turbo kits, exhausts, roll cages, and fuel cells. Stainless and titanium, plus Inconel 625 and other exotic metals, TIG-welded at our own bench.</p>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-body">
-            <h3>Factory Match &amp; OEM Repairs</h3>
-            <p>OEM parts, color matched and blended so the repair disappears.</p>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-body">
-            <h3>Pinstriping &amp; Graphics</h3>
-            <p>Hand-painted pinstripe, logos, and lettering, from a single stripe on a lid to full hand-laid graphics over the whole tank.</p>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-body">
-            <h3>General Repairs</h3>
-            <p>Batteries, brakes, engines, suspension, plus paint repair and factory-finish color matching.</p>
-          </div>
-        </div>
+      <div class="job-tiles">
+        <a class="job-tile" href="/quote?service=collision-repair">
+          <img src="images/p856.webp" width="720" height="960" loading="lazy" alt="Freshly refinished deep red body panel under shop lights">
+          <span class="job-body">
+            <span class="job-name">Collision Repair</span>
+            <span class="job-desc">We deal with the adjuster. You get it back like the bad day never happened.</span>
+            <span class="job-cta">Get a price <span aria-hidden="true">&rarr;</span></span>
+          </span>
+        </a>
+        <a class="job-tile" href="/quote?service=custom-paint">
+          <img src="images/p0075.webp" width="960" height="1280" loading="lazy" alt="Deep candy fender with a mirror-gloss clear coat">
+          <span class="job-body">
+            <span class="job-name">Custom Paint</span>
+            <span class="job-desc">Candy, flake, murals, gold leaf. Mostly House of Kolor. Bring a photo or just an idea.</span>
+            <span class="job-cta">Get a price <span aria-hidden="true">&rarr;</span></span>
+          </span>
+        </a>
+        <a class="job-tile" href="/quote?service=welding-fabrication">
+          <img src="images/fab-stacked-dimes.webp" width="960" height="960" loading="lazy" alt="Stacked-dime TIG weld beads on stainless pipe">
+          <span class="job-body">
+            <span class="job-name">Welding &amp; Fab</span>
+            <span class="job-desc">Turbo kits, exhausts, cages, fuel cells. Stainless, titanium, Inconel, TIG-welded here.</span>
+            <span class="job-cta">Get a price <span aria-hidden="true">&rarr;</span></span>
+          </span>
+        </a>
+        <a class="job-tile" href="/quote?service=factory-match">
+          <img src="images/p0656.webp" width="960" height="1280" loading="lazy" alt="Audi grille and front bumper back in factory finish">
+          <span class="job-body">
+            <span class="job-name">Factory Match</span>
+            <span class="job-desc">OEM parts, color matched and blended so the repair disappears.</span>
+            <span class="job-cta">Get a price <span aria-hidden="true">&rarr;</span></span>
+          </span>
+        </a>
+        <a class="job-tile" href="/quote?service=pinstriping">
+          <img src="images/p0582.webp" width="960" height="1280" loading="lazy" alt="Harley-Davidson tank with hand-painted pinstriping">
+          <span class="job-body">
+            <span class="job-name">Pinstripe &amp; Graphics</span>
+            <span class="job-desc">One stripe on a lid or hand-laid graphics over the whole tank.</span>
+            <span class="job-cta">Get a price <span aria-hidden="true">&rarr;</span></span>
+          </span>
+        </a>
+        <a class="job-tile" href="/quote?service=general-repair">
+          <img src="images/shop-p0337.webp" width="590" height="1280" loading="lazy" alt="Cars in the bays at the Webster shop">
+          <span class="job-body">
+            <span class="job-name">General Repair</span>
+            <span class="job-desc">Batteries, brakes, engines, suspension, wiring, diesel.</span>
+            <span class="job-cta">Get a price <span aria-hidden="true">&rarr;</span></span>
+          </span>
+        </a>
       </div>
-      <p style="margin-top:26px;"><a class="btn btn-primary" href="/services">All Services</a></p>
+      <p class="job-more">Not sure which it is? <a class="text-link" href="/quote?service=multiple">Start a quote anyway</a> or <a class="text-link" href="/services">see how each job runs</a>.</p>
     </div>
   </section>
 
