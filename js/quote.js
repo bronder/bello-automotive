@@ -523,6 +523,14 @@
         document.getElementById("servicePreset").hidden = false;
       }
     }
+    // ?kind=motorcycle|car|parts preselects "What's coming in?"
+    var kind = (new URLSearchParams(window.location.search).get("kind") || "").toLowerCase();
+    if (kind) {
+      form.querySelectorAll('input[name="vehicleKind"]').forEach(function (opt) {
+        if (opt.value.toLowerCase().indexOf(kind) === 0 ||
+            (kind === "parts" && opt.value === "Loose parts only")) opt.checked = true;
+      });
+    }
   } catch (e) { /* older browsers: fall through, no preselection */ }
 
   // Deadline can't be in the past

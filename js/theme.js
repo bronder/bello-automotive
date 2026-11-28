@@ -234,6 +234,55 @@
   renderStatus();
   setInterval(renderStatus, 60000);
 
+  /* ---------- Season bar ---------- */
+  // The bike business is seasonal, so the pitch is too. June–Sept runs the
+  // shop's real 10% motorcycle summer special; the rest of the year it's a
+  // scheduling nudge (no invented discounts). Dismissal lasts for the season.
+
+  (function seasonBar() {
+    var now = shopNow();
+    var month;
+    try {
+      month = +new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", month: "numeric" }).format(new Date());
+    } catch (e) { month = new Date().getMonth() + 1; }
+    if (!now || !month) return;
+
+    var year = new Date().getFullYear();
+    var season, msg, cta;
+    if (month >= 6 && month <= 9) {
+      season = "summer-" + year;
+      msg = "<strong>Summer bike special:</strong> 10% off motorcycle work, June through September.";
+      cta = "Claim it";
+    } else if (month >= 3 && month <= 5) {
+      season = "spring-" + year;
+      msg = "<strong>Riding season's coming.</strong> Get your bike in before the spring rush.";
+      cta = "Book a spot";
+    } else {
+      season = "winter-" + (month >= 10 ? year : year - 1);
+      msg = "<strong>Bike parked for winter?</strong> That's the time to paint it. Ride it fresh in spring.";
+      cta = "Get on the schedule";
+    }
+
+    var KEY = "bello-season-dismissed";
+    try { if (localStorage.getItem(KEY) === season) return; } catch (e) { /* show it */ }
+
+    var bar = document.createElement("div");
+    bar.className = "season-bar";
+    bar.setAttribute("role", "region");
+    bar.setAttribute("aria-label", "Seasonal note");
+    bar.innerHTML =
+      '<div class="container season-inner"><p>' + msg + ' <a href="/quote?kind=motorcycle">' + cta +
+      ' <span aria-hidden="true">&rarr;</span></a></p>' +
+      '<button type="button" class="season-close" aria-label="Dismiss seasonal note">&times;</button></div>';
+    var header = document.querySelector(".site-header");
+    if (!header) return;
+    header.parentNode.insertBefore(bar, header);
+    bar.querySelector(".season-close").addEventListener("click", function () {
+      bar.remove();
+      try { localStorage.setItem(KEY, season); } catch (e) { /* ignore */ }
+    });
+  })();
+
   /* ---------- Desktop: scan to text Kris ---------- */
   // sms: links do nothing on a desktop, but the phone is right there. Halfway
   // down the page (or after 30s), offer a QR that opens a text to the shop.

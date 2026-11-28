@@ -1784,6 +1784,43 @@ fieldset.form-step { margin: 0; min-width: 0; }
 .shop-status--inline { display: flex; margin-top: 8px; font-size: 0.85rem; }
 .shop-status--center { display: flex; justify-content: center; text-align: center; margin: -10px auto 22px; max-width: 780px; }
 
+/* ---------- Season bar ---------- */
+
+.season-bar {
+  position: relative;
+  z-index: 51;
+  background:
+    repeating-linear-gradient(135deg, rgba(36, 17, 5, 0.06) 0 12px, transparent 12px 24px),
+    var(--fire-hot);
+  color: var(--on-fire);
+  font-size: 0.88rem;
+  animation: season-in 0.4s ease both;
+}
+@keyframes season-in { from { opacity: 0; } to { opacity: 1; } }
+.season-inner { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 40px; padding-top: 6px; padding-bottom: 6px; }
+.season-bar p { margin: 0; text-align: center; line-height: 1.35; }
+.season-bar strong { font-weight: 800; }
+.season-bar a { color: var(--on-fire); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.season-bar a:hover { color: #000; }
+.season-close {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(36, 17, 5, 0.12);
+  color: var(--on-fire);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.season-close:hover { background: rgba(36, 17, 5, 0.25); }
+@media (max-width: 640px) {
+  .season-bar { font-size: 0.8rem; }
+  .season-inner { justify-content: space-between; text-align: left; }
+  .season-bar p { text-align: left; }
+}
+
 /* ---------- Desktop scan-to-text card ---------- */
 
 .qr-card {
